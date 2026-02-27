@@ -1,0 +1,22 @@
+{
+  "name": "figma-cli",
+  "version": "1.0.0",
+  "description": "Control Figma Desktop from your terminal via WebSocket — no API key, no MCP",
+  "main": "cli/index.js",
+  "bin": {
+    "figma-cli": "./cli/index.js"
+  },
+  "scripts": {
+    "start": "node cli/index.js start",
+    "bridge": "node server/bridge.js"
+  },
+  "dependencies": {
+    "commander": "^11.1.0",
+    "ws": "^8.16.0"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": ["figma", "cli", "websocket", "plugin", "design"],
+  "license": "MIT"
+}
