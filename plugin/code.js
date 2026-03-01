@@ -65,12 +65,12 @@ figma.ui.onmessage = async (msg) => {
       case 'create-frame': {
         const frame = figma.createFrame();
         frame.name = args.name || 'Frame';
-        frame.x = args.x ?? 0;
-        frame.y = args.y ?? 0;
+        frame.x = args.x != null ? args.x : 0;
+        frame.y = args.y != null ? args.y : 0;
         frame.resize(args.width || 400, args.height || 300);
         if (args.color) {
           const { r, g, b, a } = args.color;
-          frame.fills = [{ type: 'SOLID', color: { r, g, b }, opacity: a ?? 1 }];
+          frame.fills = [{ type: 'SOLID', color: { r, g, b }, opacity: a != null ? a : 1 }];
         }
         figma.currentPage.appendChild(frame);
         figma.viewport.scrollAndZoomIntoView([frame]);
@@ -82,8 +82,8 @@ figma.ui.onmessage = async (msg) => {
         await figma.loadFontAsync({ family: args.fontFamily || 'Inter', style: args.fontStyle || 'Regular' });
         const text = figma.createText();
         text.characters = args.content || 'Hello';
-        text.x = args.x ?? 0;
-        text.y = args.y ?? 0;
+        text.x = args.x != null ? args.x : 0;
+        text.y = args.y != null ? args.y : 0;
         if (args.size) text.fontSize = args.size;
         if (args.color) {
           const { r, g, b } = args.color;
@@ -139,7 +139,7 @@ figma.ui.onmessage = async (msg) => {
         if (nodes.length === 0) throw new Error('No nodes selected');
 
         const { r, g, b, a } = args.color;
-        const fill = { type: 'SOLID', color: { r, g, b }, opacity: a ?? 1 };
+        const fill = { type: 'SOLID', color: { r, g, b }, opacity: a != null ? a : 1 };
 
         for (const node of nodes) {
           if ('fills' in node) node.fills = [fill];

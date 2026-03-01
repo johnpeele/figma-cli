@@ -5,7 +5,9 @@
   "main": "code.js",
   "ui": "ui.html",
   "editorType": ["figma", "figjam"],
+  "documentAccess": "dynamic-page",
   "networkAccess": {
-    "allowedDomains": ["ws://127.0.0.1:9001"]
+    "allowedDomains": ["*"],
+    "reasoning": "Connects to local CLI daemon for command execution"
   }
 }

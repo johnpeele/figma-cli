@@ -52,6 +52,12 @@ class FigmaBridge extends EventEmitter {
     this.figmaSocket = ws;
     this.emit('plugin:connected');
 
+    // Send a ping every 25s to keep the connection alive and detect drops.
+    // Browser WebSockets respond to protocol-level pings automatically.
+    const heartbeat = setInterval(() => {
+      if (ws.readyState === WebSocket.OPEN) ws.ping();
+    }, 25000);
+
     ws.on('message', (raw) => {
       try {
         const msg = JSON.parse(raw);
@@ -72,6 +78,7 @@ class FigmaBridge extends EventEmitter {
     });
 
     ws.on('close', () => {
+      clearInterval(heartbeat);
       console.log('[bridge] Figma plugin disconnected');
       this.figmaSocket = null;
       this.emit('plugin:disconnected');

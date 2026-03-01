@@ -52,10 +52,10 @@ function printError(err) {
   process.exit(1);
 }
 
-async function run(command, args = {}) {
+async function run(command, args = {}, timeoutMs) {
   const client = new FigmaClient();
   try {
-    const result = await client.send(command, args);
+    const result = await client.send(command, args, timeoutMs);
     printResult(result);
     client.close();
   } catch (err) {
